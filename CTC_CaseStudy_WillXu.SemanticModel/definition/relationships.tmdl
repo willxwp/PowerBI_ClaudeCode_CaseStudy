@@ -1,0 +1,37 @@
+relationship 5ff966bf-414f-459a-81c3-f10ad80eb6d8
+	fromColumn: Sales.ProductKey
+	toColumn: Products.ProductKey
+
+relationship bd549c8f-a1e7-4fad-af2b-48f0fc931141
+	fromColumn: Sales.CustomerKey
+	toColumn: Customers.CustomerKey
+
+relationship fd9e1da8-4fa2-4b4f-9980-3af3c8bf73c1
+	fromColumn: Sales.SalesTerritoryKey
+	toColumn: Territory.'Territory Key'
+
+relationship 74eb3326-659b-4a41-b2a7-02ebc1086f15
+	fromColumn: Sales.'OrderDate Key'
+	toColumn: Calendar.DateKey
+
+relationship 2a93dc83-e324-4131-a62e-7651ddc11064
+	fromColumn: Products.ProductSubcategoryKey
+	toColumn: dimProductSubCategory.ProductSubcategoryKey
+
+relationship 378f363a-84a8-4ce2-ab63-097e00832975
+	fromColumn: dimProductSubCategory.ProductCategoryKey
+	toColumn: dimProductCategory.ProductCategoryKey
+
+relationship a1e193f6-9ea8-4040-b621-b38592c382ce
+	fromColumn: Budget.Period
+	toColumn: BudgetPeriod.Period
+
+relationship 6077a70c-e0e3-4cb2-9f2e-5adba3a7922a
+	crossFilteringBehavior: bothDirections
+	fromColumn: Calendar.Period
+	toColumn: BudgetPeriod.Period
+
+relationship 5b27d38c-19c8-4419-aa5e-0571af134a19
+	fromColumn: Budget.Category
+	toColumn: dimProductCategory.EnglishProductCategoryName
+

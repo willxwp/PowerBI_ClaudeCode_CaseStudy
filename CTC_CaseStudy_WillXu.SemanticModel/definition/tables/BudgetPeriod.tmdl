@@ -1,0 +1,53 @@
+table BudgetPeriod
+	lineageTag: ae03f443-2f21-49db-a40a-414c69f675be
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b26d665-314c-40b6-b3f8-86e11f639472
+		summarizeBy: sum
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: d051aa1c-bfb4-4a55-8257-bae8793b3ab0
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 72bbedde-b846-45c4-a2e7-772ea8bd527c
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: b7506028-89e8-4c13-808d-2103b26cb3dc
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BudgetPeriod = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\willx\bi_projects\CTC-CaseStudy\CTC_PowerBI_CaseStudy.xlsx"), null, true),
+				    BudgetPeriod_Sheet = Source{[Item="BudgetPeriod",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(BudgetPeriod_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"CalendarYear", Int64.Type}, {"MonthName", type text}, {"Month Number", Int64.Type}, {"Period", Int64.Type}})
+				in
+				    ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

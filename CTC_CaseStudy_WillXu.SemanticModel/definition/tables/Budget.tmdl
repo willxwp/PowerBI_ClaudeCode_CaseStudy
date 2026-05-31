@@ -1,0 +1,44 @@
+table Budget
+	lineageTag: 46fbc41d-d9a8-441b-92c3-ff53c8f280e2
+
+	column Category
+		dataType: string
+		lineageTag: 5b4f23c4-e5c3-4d99-9f6e-0118caa62580
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: int64
+		formatString: 0
+		lineageTag: b7c5d1da-8c0a-435f-ab1b-35ea13404c41
+		summarizeBy: sum
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: 73273290-364c-4fb4-976b-1e556b7d727f
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Budget = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\willx\bi_projects\CTC-CaseStudy\CTC_PowerBI_CaseStudy.xlsx"), null, true),
+				    Budget_Sheet = Source{[Item="Budget",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Budget_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"Category", type text}, {"Budget", Int64.Type}, {"Period", Int64.Type}})
+				in
+				    ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

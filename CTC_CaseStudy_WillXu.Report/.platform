@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CTC_CaseStudy_WillXu"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a4ce9be1-26c8-4273-8060-c988aee984fd"
+  }
+}

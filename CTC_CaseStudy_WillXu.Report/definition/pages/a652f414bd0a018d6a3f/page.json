@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "a652f414bd0a018d6a3f",
+  "displayName": "Sales Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dt_yearmonth",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "YearMonth"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "dt_country",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Territory"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "dt_category",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dimProductCategory"
+              }
+            },
+            "Property": "EnglishProductCategoryName"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "dt_subcategory",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dimProductSubCategory"
+              }
+            },
+            "Property": "EnglishProductSubcategoryName"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "salesDetailDrillthrough",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "param_yearmonth",
+        "boundFilter": "dt_yearmonth",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "YearMonth"
+          }
+        }
+      },
+      {
+        "name": "param_country",
+        "boundFilter": "dt_country",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Territory"
+              }
+            },
+            "Property": "Country"
+          }
+        }
+      },
+      {
+        "name": "param_category",
+        "boundFilter": "dt_category",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dimProductCategory"
+              }
+            },
+            "Property": "EnglishProductCategoryName"
+          }
+        }
+      },
+      {
+        "name": "param_subcategory",
+        "boundFilter": "dt_subcategory",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dimProductSubCategory"
+              }
+            },
+            "Property": "EnglishProductSubcategoryName"
+          }
+        }
+      }
+    ]
+  },
+  "type": "Drillthrough"
+}

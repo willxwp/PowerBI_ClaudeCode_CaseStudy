@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CTC_CaseStudy_WillXu"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7f3f5488-362c-4b92-977f-7f573ecc55dd"
+  }
+}

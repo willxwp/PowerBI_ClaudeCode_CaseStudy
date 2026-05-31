@@ -1,0 +1,60 @@
+table dimProductCategory
+	lineageTag: e6ebfac7-5bc5-4b13-a626-56860eaa8312
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a14e2217-1cbf-4ca1-b8df-3e05ee028bb4
+		summarizeBy: count
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryAlternateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ff368284-c47b-485e-a1b5-954c4f07d04d
+		summarizeBy: count
+		sourceColumn: ProductCategoryAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishProductCategoryName
+		dataType: string
+		lineageTag: b10fa740-0d12-4b8c-a84c-2f79b648419d
+		summarizeBy: none
+		sourceColumn: EnglishProductCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpanishProductCategoryName
+		dataType: string
+		lineageTag: 9f4d1749-56d2-4d1c-bf22-d0dadc351923
+		summarizeBy: none
+		sourceColumn: SpanishProductCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FrenchProductCategoryName
+		dataType: string
+		lineageTag: f60ebdaf-ef8e-4429-9693-4fb123aaa9b7
+		summarizeBy: none
+		sourceColumn: FrenchProductCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimProductCategory = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\willx\bi_projects\CTC-CaseStudy\CTC_PowerBI_CaseStudy.xlsx"), null, true),
+				    dimProductCategory_Sheet = Source{[Item="dimProductCategory",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(dimProductCategory_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"ProductCategoryKey", Int64.Type}, {"ProductCategoryAlternateKey", Int64.Type}, {"EnglishProductCategoryName", type text}, {"SpanishProductCategoryName", type text}, {"FrenchProductCategoryName", type text}})
+				in
+				    ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,415 @@
+table _Measures
+	isHidden
+	lineageTag: a4580e70-8637-481e-beb3-34249a0252a3
+
+	measure 'Total Sales' = SUM(Sales[SalesAmount])
+		formatString: $#,##0
+		displayFolder: Sales
+		lineageTag: 14c2fddd-7108-4701-b967-da5ae5e84ac6
+
+	measure 'Total Cost' = SUM(Sales[TotalProductCost])
+		formatString: $#,##0
+		displayFolder: Sales
+		lineageTag: 01834934-6a63-4086-95ad-6433b9195c7d
+
+	measure 'Gross Profit' = [Total Sales] - [Total Cost]
+		formatString: $#,##0
+		displayFolder: Sales
+		lineageTag: 083a4c4e-2f76-4c42-b223-35f63c0096ea
+
+	measure 'Gross Margin %' =
+			DIVIDE(
+				[Gross Profit],
+				[Total Sales],
+				0
+			)
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: b59dd7cd-a8a1-436d-ba3b-8ad7de816c0c
+
+	measure 'Total Orders' = DISTINCTCOUNT(Sales[SalesOrderNumber])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 514b7c38-4173-4dbc-bf6e-0d276870ce1e
+
+	measure 'Total Quantity' = SUM(Sales[OrderQuantity])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 0a0d428d-1a94-4f5f-bfc9-11c8471f3580
+
+	measure 'Total Customers' = DISTINCTCOUNT(Sales[CustomerKey])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 73c1fb38-6622-476b-a28f-0993c94d3edf
+
+	measure 'Total Budget' = SUM(Budget[Budget])
+		formatString: $#,##0
+		displayFolder: Budget
+		lineageTag: 5e377552-8cff-4c70-812d-796277983845
+
+	measure 'Budget Attainment %' =
+			DIVIDE(
+				[Total Sales],
+				[Total Budget],
+				0
+			)
+		formatString: 0.0%
+		displayFolder: Budget
+		lineageTag: ee300fc0-4f87-4a2b-841c-fec1036b08d8
+
+	measure 'Sales YTD' =
+			TOTALYTD(
+				[Total Sales],
+				Calendar[Date]
+			)
+		formatString: $#,##0
+		displayFolder: Time Intelligence
+		lineageTag: eb62d71f-f18e-4cd3-bd38-43ef0bf481e7
+
+	measure 'Sales PY' =
+			CALCULATE(
+				[Total Sales],
+				SAMEPERIODLASTYEAR(Calendar[Date])
+			)
+		formatString: $#,##0
+		displayFolder: Time Intelligence
+		lineageTag: 27fcc12c-8afc-4acf-973b-58819d8e48a5
+
+	measure 'Sales YoY Change' = [Total Sales] - [Sales PY]
+		formatString: $#,##0
+		displayFolder: Time Intelligence
+		lineageTag: e37af952-479e-4890-8960-751c29ca954f
+
+	measure 'Sales YoY %' =
+			DIVIDE(
+				[Sales YoY Change],
+				[Sales PY],
+				0
+			)
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: c2f62afb-6b01-43c1-999c-c41cfa7cdd23
+
+	measure 'Avg Unit Price' = AVERAGE(Sales[UnitPrice])
+		formatString: $#,##0.00
+		displayFolder: Product
+		lineageTag: b2232aa7-8042-44e2-8c20-e3e5fcb6825c
+
+	measure 'Sales per Customer' =
+			DIVIDE(
+				[Total Sales],
+				[Total Customers],
+				0
+			)
+		formatString: $#,##0
+		displayFolder: Customer
+		lineageTag: 477375c4-16ef-4288-a2b6-ed278cbbebde
+
+	measure 'New Customers' =
+			CALCULATE(
+				DISTINCTCOUNT(Sales[CustomerKey]),
+				Sales[DateFirstPurchase] >= MIN(Calendar[Date]),
+				Sales[DateFirstPurchase] <= MAX(Calendar[Date])
+			)
+		formatString: #,##0
+		displayFolder: Customer
+		lineageTag: dbf3c350-bd8f-4e93-8a86-44b72379f9c7
+
+	measure 'Avg Items per Order' =
+			DIVIDE(
+				[Total Quantity],
+				[Total Orders],
+				0
+			)
+		formatString: #,##0.0
+		displayFolder: Customer
+		lineageTag: 8f0d495b-185c-49a5-b66c-6d816b899157
+
+	measure 'Repeat Customers' =
+			COUNTROWS(
+				FILTER(
+					VALUES(Sales[CustomerKey]),
+					CALCULATE(DISTINCTCOUNT(Sales[SalesOrderNumber])) > 1
+				)
+			)
+		formatString: #,##0
+		displayFolder: Customer
+		lineageTag: 506221c6-e0d2-422d-b5e5-7c35bff0a351
+
+	measure 'Repeat Customer Rate' =
+			DIVIDE(
+				[Repeat Customers],
+				[Total Customers],
+				0
+			)
+		formatString: 0.0%
+		displayFolder: Customer
+		lineageTag: 1880965e-75fd-45b0-b807-24aebdbed438
+
+	measure 'Avg Orders per Customer' =
+			DIVIDE(
+				[Total Orders],
+				[Total Customers],
+				0
+			)
+		formatString: #,##0.0
+		displayFolder: Customer
+		lineageTag: 5f87f786-341e-4bea-a1d2-acca3170d37a
+
+	measure 'Sales % of Total' =
+			DIVIDE(
+				[Total Sales],
+				CALCULATE([Total Sales], ALL(Territory))
+			)
+		formatString: 0.0%
+		displayFolder: Territory
+		lineageTag: 7f55de29-9daf-46f8-ba76-a4e9a45d8272
+
+	measure 'Profit % of Total' =
+			DIVIDE(
+				[Gross Profit],
+				CALCULATE([Gross Profit], ALL(Territory))
+			)
+		formatString: 0.0%
+		displayFolder: Territory
+		lineageTag: 813b7a45-3f49-45b9-9921-94b93c82e4ac
+
+	measure 'Territory Rank' =
+			IF(
+				ISINSCOPE(Territory[Country]),
+				RANKX(ALL(Territory[Country]), [Total Sales],, DESC, Dense)
+			)
+		formatString: #,##0
+		displayFolder: Territory
+		lineageTag: b678ed03-6a04-4cca-925a-860429c5ffd1
+
+	measure 'Territory Sales MoM %' =
+			IF(HASONEVALUE(Calendar[MonthNumberOfYear]),
+				VAR CurrentMonth = [Total Sales]
+				VAR PrevMonth = CALCULATE([Total Sales], DATEADD(Calendar[Date], -1, MONTH))
+				RETURN DIVIDE(CurrentMonth - PrevMonth, PrevMonth, 0)
+			)
+		formatString: 0.0%
+		displayFolder: Territory
+		lineageTag: ef134c09-83fd-4661-a8c2-47daa4bd7f05
+
+	measure 'New Customer Sales' =
+			CALCULATE(
+				[Total Sales],
+				FILTER(Sales, Sales[OrderDate] = Sales[DateFirstPurchase])
+			)
+		formatString: $#,##0
+		displayFolder: Customer
+		lineageTag: d8b4f1e6-3a29-4c75-9e82-1f6a0b5d7c93
+
+	measure 'Territory Sales YoY %' =
+			IF(
+				HASONEVALUE('Calendar'[Fiscal Year]),
+				DIVIDE(
+					[Total Sales] - CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date])),
+					CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date])),
+					0
+				)
+			)
+		formatString: 0.0%
+		displayFolder: Territory
+		lineageTag: 076288d6-2a75-41dd-b089-c1043e11146c
+
+	measure 'Territory Profit MoM %' =
+			IF(HASONEVALUE(Calendar[MonthNumberOfYear]),
+				VAR Cur = [Gross Profit]
+				VAR Prev = CALCULATE([Gross Profit], DATEADD(Calendar[Date], -1, MONTH))
+				RETURN DIVIDE(Cur - Prev, Prev, 0)
+			)
+		formatString: 0.0%
+		displayFolder: Territory
+		lineageTag: ef1dd131-860d-46fd-a5f7-147aa0fb095c
+
+	measure 'Territory Profit YoY %' =
+			IF(
+				HASONEVALUE('Calendar'[Fiscal Year]),
+				DIVIDE(
+					[Gross Profit] - CALCULATE([Gross Profit], SAMEPERIODLASTYEAR(Calendar[Date])),
+					CALCULATE([Gross Profit], SAMEPERIODLASTYEAR(Calendar[Date])),
+					0
+				)
+			)
+		formatString: 0.0%
+		displayFolder: Territory
+		lineageTag: fc67dcb7-652b-4d96-995f-b6f61233dd41
+
+	measure 'Category Sales MoM %' =
+			IF(HASONEVALUE(Calendar[MonthNumberOfYear]),
+				VAR Cur = [Total Sales]
+				VAR Prev = CALCULATE([Total Sales], DATEADD(Calendar[Date], -1, MONTH))
+				RETURN DIVIDE(Cur - Prev, Prev, 0)
+			)
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: a5bb0077-763d-477d-87e2-febdfe061a87
+
+	measure 'Category Sales YoY %' =
+			IF(
+				ISINSCOPE(dimProductCategory[EnglishProductCategoryName])
+					&& HASONEVALUE('Calendar'[Fiscal Year]),
+				DIVIDE(
+					[Total Sales] - CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date])),
+					CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date])),
+					0
+				)
+			)
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: 7d260af8-9e11-438c-b8e9-515770fc3f80
+
+	measure 'Category Profit MoM %' =
+			IF(HASONEVALUE(Calendar[MonthNumberOfYear]),
+				VAR Cur = [Gross Profit]
+				VAR Prev = CALCULATE([Gross Profit], DATEADD(Calendar[Date], -1, MONTH))
+				RETURN DIVIDE(Cur - Prev, Prev, 0)
+			)
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: 72867275-9f0a-446d-bca7-8c25ce95bf7f
+
+	measure 'Category Profit YoY %' =
+			IF(
+				ISINSCOPE(dimProductCategory[EnglishProductCategoryName])
+					&& HASONEVALUE('Calendar'[Fiscal Year]),
+				DIVIDE(
+					[Gross Profit] - CALCULATE([Gross Profit], SAMEPERIODLASTYEAR(Calendar[Date])),
+					CALCULATE([Gross Profit], SAMEPERIODLASTYEAR(Calendar[Date])),
+					0
+				)
+			)
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: 20dab561-c9af-4dc8-8ed8-79e69ab25697
+
+	measure 'Repeat Customer Sales' = [Total Sales] - [New Customer Sales]
+		formatString: $#,##0
+		displayFolder: Customer
+		lineageTag: 7e2c94a1-5b83-4d6f-ae17-3f9d8c0e24b5
+
+	measure 'Category Sales %' =
+			DIVIDE(
+				[Total Sales],
+				CALCULATE([Total Sales], ALL(dimProductCategory))
+			)
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: a3f1b8c2-7d4e-49a6-b5e0-6c8f2d1a9e37
+
+	measure 'Subcategory Sales %' =
+			DIVIDE(
+				[Total Sales],
+				CALCULATE(
+					[Total Sales],
+					ALL(dimProductSubCategory[EnglishProductSubcategoryName])
+				)
+			)
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: d7e4c6a1-3b9f-4825-8a2c-5f0e1d7b6c49
+
+	measure 'AgeGroup Sales %' =
+			DIVIDE(
+				[Total Sales],
+				CALCULATE([Total Sales], ALL(Customers))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Customer
+		lineageTag: 142a7570-f558-47fa-8441-9f705493d8c5
+
+	measure 'Sales 5M Moving Avg' =
+			CALCULATE(
+				[Total Sales],
+				DATESINPERIOD(Calendar[Date], MAX(Calendar[Date]), -5, MONTH)
+			) / 5
+		formatString: $#,##0
+		displayFolder: Sales
+		lineageTag: a3f8b2c1-7d4e-49a6-b5c0-8e1f3a6d9b72
+
+	measure 'Sales PM' =
+			CALCULATE(
+				[Total Sales],
+				DATEADD(Calendar[Date], -1, MONTH)
+			)
+		formatString: $#,##0
+		displayFolder: Time Intelligence
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
+	measure 'Sales MoM %' =
+			DIVIDE(
+				[Total Sales] - [Sales PM],
+				[Sales PM],
+				0
+			)
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: b2c3d4e5-f6a7-8901-bcde-f12345678901
+
+	measure 'Profit PM' =
+			CALCULATE(
+				[Gross Profit],
+				DATEADD(Calendar[Date], -1, MONTH)
+			)
+		formatString: $#,##0
+		displayFolder: Time Intelligence
+		lineageTag: c3d4e5f6-a7b8-9012-cdef-123456789012
+
+	measure 'Profit MoM %' =
+			DIVIDE(
+				[Gross Profit] - [Profit PM],
+				[Profit PM],
+				0
+			)
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: d4e5f6a7-b8c9-0123-defa-234567890123
+
+	measure 'Top 5 Product Sales' =
+			IF(
+				RANKX(ALL(Products[ProductName]), [Total Sales], , DESC, Dense) <= 5,
+				[Total Sales]
+			)
+		formatString: $#,##0
+		displayFolder: Product
+		lineageTag: f7a1b2c3-d4e5-6789-abcd-ef0123456789
+
+	measure 'Top 5 Product Total Sales %' =
+			DIVIDE(
+				SUMX(
+					FILTER(
+						ALL(Products[ProductName]),
+						RANKX(ALL(Products[ProductName]), [Total Sales],, DESC, Dense) <= 5
+					),
+					[Total Sales]
+				),
+				CALCULATE([Total Sales], ALL(Products[ProductName])),
+				0
+			)
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-top5pctmeasur
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: badc7e18-04d9-4f1c-8658-a6d7add22757
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Value = Int64.Type], {{null}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

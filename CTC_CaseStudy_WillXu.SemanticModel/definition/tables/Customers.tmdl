@@ -1,0 +1,189 @@
+table Customers
+	lineageTag: f0b3eb1f-320e-4127-92ac-485adac72b39
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b2a612a0-a837-42a8-8e79-1bf7f06196ee
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeographyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 52dc6ee5-b171-4c30-9779-c839f6d70326
+		summarizeBy: count
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 90d10da9-b4d8-4f73-ae90-31e55245813e
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41b63dc5-9736-41ba-8e83-9bf02cee1553
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 607ced8e-5b4a-4fac-bd87-4e7747317bed
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 5d28e869-9166-43ef-a672-fb37268461bf
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearlyIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 1753a683-0926-43e7-9398-a444ea8580bc
+		summarizeBy: sum
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberChildrenAtHome
+		dataType: int64
+		formatString: 0
+		lineageTag: affda60e-fb51-4a11-8d52-ca7791d0c010
+		summarizeBy: sum
+		sourceColumn: NumberChildrenAtHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 50bd83de-ad55-4990-9411-fded84e21b7a
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column HouseOwnerFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0245e71a-db6c-4104-a5de-af580b267bde
+		summarizeBy: sum
+		sourceColumn: HouseOwnerFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberCarsOwned
+		dataType: int64
+		formatString: 0
+		lineageTag: ff63dafc-f874-48e2-a6c7-1eb69609a31f
+		summarizeBy: sum
+		sourceColumn: NumberCarsOwned
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine1
+		dataType: string
+		lineageTag: 370fc471-b1f3-4f98-9736-aaa67980a138
+		summarizeBy: none
+		sourceColumn: AddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine2
+		dataType: string
+		lineageTag: d174ce4b-31bf-4ecc-8eb1-cdd6472b550f
+		summarizeBy: none
+		sourceColumn: AddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: 7aef9931-ce6c-4707-994a-9fa9252c5a9c
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateFirstPurchase
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a659b5b-b19c-47dc-adf4-1c8c0f256bb4
+		summarizeBy: none
+		sourceColumn: DateFirstPurchase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AgeGroupSort =
+			VAR Age = DATEDIFF(Customers[BirthDate], Customers[DateFirstPurchase], YEAR)
+			RETURN
+				SWITCH(
+					TRUE(),
+					Age < 18, 1,
+					Age <= 25, 2,
+					Age <= 35, 3,
+					Age <= 45, 4,
+					Age <= 60, 5,
+					6
+				)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a3c7e1d2-8f4b-4a91-b6e3-9d2c5f8a1b47
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column AgeGroup =
+			VAR Age = DATEDIFF(Customers[BirthDate], Customers[DateFirstPurchase], YEAR)
+			RETURN
+				SWITCH(
+					TRUE(),
+					Age < 18, "Under 18",
+					Age <= 25, "18 - 25",
+					Age <= 35, "26 - 35",
+					Age <= 45, "36 - 45",
+					Age <= 60, "46 - 60",
+					"Above 60"
+				)
+		dataType: string
+		lineageTag: b4d8f2e3-9a5c-4b82-c7f4-0e3d6a9b2c58
+		summarizeBy: none
+		sortByColumn: AgeGroupSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\willx\bi_projects\CTC-CaseStudy\CTC_PowerBI_CaseStudy.xlsx"), null, true),
+				    Customers_Sheet = Source{[Item="Customers",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Customers_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"CustomerKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"Name", type text}, {"BirthDate", type date}, {"MaritalStatus", type text}, {"Gender", type text}, {"YearlyIncome", Int64.Type}, {"NumberChildrenAtHome", Int64.Type}, {"Occupation", type text}, {"HouseOwnerFlag", Int64.Type}, {"NumberCarsOwned", Int64.Type}, {"AddressLine1", type text}, {"AddressLine2", type text}, {"Phone", type text}, {"DateFirstPurchase", type date}})
+				in
+				    ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

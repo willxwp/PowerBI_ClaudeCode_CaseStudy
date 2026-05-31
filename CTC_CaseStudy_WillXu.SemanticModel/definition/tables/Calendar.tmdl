@@ -1,0 +1,215 @@
+table Calendar
+	lineageTag: dc7b3942-a5fa-4dbe-962e-fdf1bcf4d970
+	dataCategory: Time
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 03521af8-8822-4928-86d0-78df6f1a1479
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 58696571-be66-4452-b7e7-c9b0992aa40e
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayNumberOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: bb3284b0-8373-4835-946e-35e3d5b68eaf
+		summarizeBy: sum
+		sourceColumn: DayNumberOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: 248f436d-0ca9-4c76-a65b-30c246d9f05b
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: abbeaf92-7b0c-4ef9-a257-d037f09b5abf
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 209dd7e5-2c7d-4227-98ea-8e5d0b298006
+		summarizeBy: sum
+		sourceColumn: MonthNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: e8c3b035-2a08-41fc-b410-1b051c13c6f9
+		summarizeBy: sum
+		sourceColumn: DayNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ace98f9-74ee-4044-a8fe-dbce33edd30d
+		summarizeBy: sum
+		sourceColumn: WeekNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b24752a-6a5d-4ec1-857b-5a69c2fd353d
+		summarizeBy: sum
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d74bb01-03ef-40e7-b459-bfb42090d16d
+		summarizeBy: sum
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 345c2a1a-48e2-40ca-9939-c35bb2575fe9
+		summarizeBy: sum
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalSemester
+		dataType: int64
+		formatString: 0
+		lineageTag: 1803f6da-8025-4c90-a110-0e6e04aa253a
+		summarizeBy: sum
+		sourceColumn: FiscalSemester
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 556fbcfe-586f-4c74-b4c8-a6b2a1402064
+		summarizeBy: sum
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinMonthNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: edf34a4c-6358-4039-b2b9-e97de3e6cbd8
+		summarizeBy: sum
+		sourceColumn: FinMonthNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 5accabc4-532f-48ca-aaa8-c894cc18904c
+		summarizeBy: sum
+		sourceColumn: DayNumberOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: 89af4c5f-25ed-47d6-8496-9bbf5975fa22
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 26f919b1-c8c4-4bae-a0df-6542c9dcf143
+		summarizeBy: count
+		sourceColumn: Month ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey = [CalendarYear] * 10000 + [MonthNumberOfYear] * 100 + [DayNumberOfMonth]
+		dataType: int64
+		formatString: 0
+		lineageTag: 2504e08a-cdfb-4ebf-8fec-57513976c2be
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth = FORMAT([Date], "MMM YYYY")
+		dataType: string
+		lineageTag: 596d222e-d0a9-4718-9ae9-b95760a413d5
+		summarizeBy: none
+		sortByColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort = [CalendarYear] * 100 + [MonthNumberOfYear]
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cc3f125-61ea-438d-88b6-85b89270def2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarter = "Q" & [CalendarQuarter] & " " & [CalendarYear]
+		dataType: string
+		lineageTag: 9d6e84e6-7caa-46a4-96f7-539ff9301541
+		summarizeBy: none
+		sortByColumn: YearQuarterSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarterSort = [CalendarYear] * 10 + [CalendarQuarter]
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a157011b-b4a4-4652-b665-14b2d212edcb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\willx\bi_projects\CTC-CaseStudy\CTC_PowerBI_CaseStudy.xlsx"), null, true),
+				    Calendar_Sheet = Source{[Item="Calendar",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Calendar_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"ID", Int64.Type}, {"Date", type date}, {"DayNumberOfWeek", Int64.Type}, {"DayName", type text}, {"MonthName", type text}, {"MonthNumberOfYear", Int64.Type}, {"DayNumberOfYear", Int64.Type}, {"WeekNumberOfYear", Int64.Type}, {"CalendarQuarter", Int64.Type}, {"CalendarYear", Int64.Type}, {"Fiscal Year", Int64.Type}, {"FiscalSemester", Int64.Type}, {"FiscalQuarter", Int64.Type}, {"FinMonthNumberOfYear", Int64.Type}, {"DayNumberOfMonth", Int64.Type}, {"Period", Int64.Type}, {"Month ID", Int64.Type}})
+				in
+				    ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

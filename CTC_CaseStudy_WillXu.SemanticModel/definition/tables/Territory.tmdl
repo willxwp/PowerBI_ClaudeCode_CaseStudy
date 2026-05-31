@@ -1,0 +1,52 @@
+table Territory
+	lineageTag: 9127bf01-10e2-4918-9a56-c3a34008bed2
+
+	column 'Territory Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: fea59355-98b4-4070-ac7d-892507749e53
+		summarizeBy: count
+		sourceColumn: Territory Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 75cef9bd-1488-44d5-aa30-bb786204401b
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 8133511b-4085-48b6-a1f1-b97db07dea65
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		lineageTag: 66ba9d0e-526d-4de5-8390-6435387afb7f
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Territory = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\willx\bi_projects\CTC-CaseStudy\CTC_PowerBI_CaseStudy.xlsx"), null, true),
+				    Territory_Sheet = Source{[Item="Territory",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Territory_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"Territory Key", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Group", type text}}),
+				    RemovedBottomRows = Table.RemoveLastN(ChangedType,1)
+				in
+				    RemovedBottomRows
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

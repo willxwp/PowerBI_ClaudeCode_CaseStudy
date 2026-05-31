@@ -1,0 +1,27 @@
+model Model
+	culture: en-CA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Budget","BudgetPeriod","Calendar","Customers","dimProductCategory","dimProductSubCategory","Products","Sales","Territory","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Budget
+ref table BudgetPeriod
+ref table Calendar
+ref table Customers
+ref table dimProductCategory
+ref table dimProductSubCategory
+ref table Products
+ref table Sales
+ref table Territory
+ref table _Measures
+
+ref cultureInfo en-CA
+
